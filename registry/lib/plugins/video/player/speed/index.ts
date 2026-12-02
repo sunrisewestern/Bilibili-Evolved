@@ -55,7 +55,8 @@ export const plugin: PluginMetadata = {
         },
         videoSpeedReset: {
           displayName: '重置倍速',
-          run: videoSpeedAction(({ reset }) => reset()),
+          // 记忆倍速组件会把 reset 替换为恢复记忆的倍速, 这里需要固定设为 1.0x
+          run: videoSpeedAction(({ set }) => set(1)),
         },
       } as CommonKeyBindingAction)
     })
