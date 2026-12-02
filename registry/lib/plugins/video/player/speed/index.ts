@@ -16,6 +16,7 @@ interface CommonKeyBindingAction {
   videoSpeedIncrease: KeyBindingAction
   videoSpeedDecrease: KeyBindingAction
   videoSpeedToggle: KeyBindingAction
+  videoSpeedReset: KeyBindingAction
 }
 
 export const plugin: PluginMetadata = {
@@ -52,6 +53,10 @@ export const plugin: PluginMetadata = {
             toggle()
           }),
         },
+        videoSpeedReset: {
+          displayName: '重置倍速',
+          run: videoSpeedAction(({ reset }) => reset()),
+        },
       } as CommonKeyBindingAction)
     })
 
@@ -59,6 +64,8 @@ export const plugin: PluginMetadata = {
       presetBase.videoSpeedIncrease = 'shift > 》 arrowUp'
       presetBase.videoSpeedDecrease = 'shift < 《 arrowDown'
       presetBase.videoSpeedToggle = 'shift ? ？'
+      // 默认不绑定，避免与已有快捷键冲突，可在快捷键设置中自定义
+      presetBase.videoSpeedReset = ''
     })
 
     // NOTE: 不能使用像以前一样使用 importComponent，
